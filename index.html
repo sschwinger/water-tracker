@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087dbb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Water Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tracker">
+    <div class="water-icon" aria-hidden="true">&#128167;</div>
+    <h1>Water Tracker</h1>
+    <label class="goal" for="goal-select">
+      Daily goal:
+      <select id="goal-select">
+        <option value="48">48 ounces</option>
+        <option value="64">64 ounces</option>
+        <option value="80">80 ounces</option>
+        <option value="100">100 ounces</option>
+      </select>
+    </label>
+    <button class="goal-help-button" id="goal-help-button" type="button">Find My Goal</button>
+
+    <section class="progress-section" aria-label="Today's water progress">
+      <div class="water-summary">
+        <div class="summary-item">
+          <span class="summary-label">Current Water</span>
+          <strong><span id="ounces">0</span> oz</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Remaining</span>
+          <strong><span id="remaining">64</span> oz</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Goal</span>
+          <strong><span id="goal-amount">64</span> oz</strong>
+        </div>
+      </div>
+
+      <div
+        class="progress-track"
+        id="progress-track"
+        role="progressbar"
+        aria-label="Daily water progress"
+        aria-valuemin="0"
+        aria-valuemax="64"
+        aria-valuenow="0"
+      >
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-text" id="progress-text">0% of your goal</p>
+      <p class="goal-reached" id="goal-reached" hidden>&#127881; Daily Goal Reached!</p>
+    </section>
+
+    <div class="quick-add" aria-label="Quick add water">
+      <button class="add-button" type="button" data-amount="4">+4 oz</button>
+      <button class="add-button" type="button" data-amount="8">+8 oz</button>
+      <button class="add-button" type="button" data-amount="12">+12 oz</button>
+      <button class="add-button" type="button" data-amount="16">+16 oz</button>
+      <button class="add-button" type="button" data-amount="20">+20 oz</button>
+    </div>
+
+    <div class="secondary-buttons">
+      <button class="secondary-button" id="undo-button" type="button">Undo</button>
+      <button class="secondary-button reset-button" id="reset-button" type="button">Reset Day</button>
+    </div>
+
+    <p class="message" id="message" aria-live="polite"></p>
+  </main>
+
+  <dialog class="goal-dialog" id="goal-dialog">
+    <form class="goal-form" id="goal-form">
+      <div class="dialog-heading">
+        <div>
+          <h2>Find My Goal</h2>
+          <p>Answer a few questions for a simple starting estimate.</p>
+        </div>
+        <button class="close-button" id="close-dialog" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <label for="age">Age</label>
+      <input id="age" name="age" type="number" min="18" max="120" required>
+
+      <label for="weight">Weight</label>
+      <div class="input-with-unit">
+        <input id="weight" name="weight" type="number" min="70" max="500" required>
+        <span>pounds</span>
+      </div>
+
+      <label for="exercise">Daily exercise</label>
+      <select id="exercise" name="exercise">
+        <option value="0">None</option>
+        <option value="30">About 30 minutes</option>
+        <option value="60">About 60 minutes</option>
+        <option value="90">90 minutes or more</option>
+      </select>
+
+      <label class="check-row">
+        <input id="hot-weather" name="hotWeather" type="checkbox">
+        I regularly exercise or spend time in hot weather
+      </label>
+      <label class="check-row warning-check">
+        <input id="fluid-restriction" name="fluidRestriction" type="checkbox">
+        A clinician has told me to limit fluids, or I have a heart, kidney, or liver condition
+      </label>
+
+      <p class="form-note">This is a general planning estimate, not medical advice. Food and other drinks also provide water.</p>
+      <p class="form-result" id="form-result" aria-live="polite"></p>
+      <button class="calculate-button" type="submit">Calculate My Goal</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
